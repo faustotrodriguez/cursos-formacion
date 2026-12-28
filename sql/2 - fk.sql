@@ -41,8 +41,25 @@ CREATE TABLE pedidos(
     sucursal_id INTEGER NOT NULL REFERENCES sucursales(sucursal_id)
 );
 
--- FALTA CARGAR LA ULTIMA TABLA DEL VIDEO (VER VIDEO DEL CURSO CLASE 9, ULTIMA TABLA)
+CREATE TABLE empleados(
+    empleado_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    apellido TEXT NOT NULL,
+    correo TEXT UNIQUE NOT NULL CHECK (correo LIKE '%@%'),
+    fecha_ingreso DATE NOT NULL DEFAULT CURRENT_DATE,
+    activo BOOLEAN DEFAULT TRUE
+);
 
+-- tabla intermedia N:M con FK compuesta
+
+CREATE TABLE detalle_pedidos(
+    detalle_id  INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    pedido_id   INTEGER         NOT NULL REFERENCES pedidos(pedido_id),
+-- tabla producto no existe
+    producto_id INTEGER         NOT NULL REFERENCES producto(producto_id),
+    cantidad    INTEGER         NOT NULL DEFAULT 1,
+    precio_unit NUMERIC(10,2)   NOT NULL
+);
 
 
 
