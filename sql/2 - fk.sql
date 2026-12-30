@@ -8,12 +8,20 @@ CREATE TABLE paises(
 
 CREATE TABLE categorias(
     categoria_id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nombre          TEXT NOT NULL UNIQUE,
+    nombre          TEXT NOT NULL UNIQUE
 );
 
 CREATE TABLE tipo_cliente(
     tipo_cliente_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nombre          TEXT NOT NULL UNIQUE,
+    nombre          TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE clientes(
+    cliente_id          INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre              TEXT NOT NULL,
+    email               VARCHAR(100) NOT NULL UNIQUE,
+    activo              BOOLEAN DEFAULT TRUE,
+    tipo_cliente_id     INTEGER NOT NULL REFERENCES tipo_cliente(tipo_cliente_id)
 );
 
 -- tablas hija (con FK)
